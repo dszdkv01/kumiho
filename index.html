@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пластиковый След • СКО</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: #059669;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .font-display {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .tab-button {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .tab-button.active {
+            color: #059669;
+            border-bottom: 3px solid #059669;
+            font-weight: 600;
+        }
+
+        .eco-card {
+            transition: transform 0.2s cubic-bezier(0.4, 0.0, 0.2, 1), 
+                       box-shadow 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .eco-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+        }
+
+        .plastic-bar {
+            transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .section-title {
+            font-size: 1.35rem;
+            line-height: 1.3;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .metric-value {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .nav-active {
+            background-color: #ecfdf5;
+            color: #059669;
+            font-weight: 600;
+        }
+
+        .minimal-shadow {
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-zinc-50 text-zinc-800">
+    <!-- Header -->
+    <header class="bg-white border-b border-zinc-200">
+        <div class="max-w-screen-xl mx-auto px-6 py-5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-x-3">
+                    <div class="w-11 h-11 bg-emerald-600 rounded-2xl flex items-center justify-center shadow-inner">
+                        <i class="fa-solid fa-leaf text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-display text-3xl tracking-tighter font-semibold text-zinc-900">Пластиковый След</h1>
+                        <p class="text-xs text-emerald-700 -mt-1 tracking-[0.5px]">СЕВЕРНЫЙ КАЗАХСТАН</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-x-2 text-sm">
+                    <div class="px-3 py-1.5 bg-emerald-100 text-emerald-700 rounded-3xl text-xs font-medium flex items-center gap-x-1.5">
+                        <i class="fa-solid fa-globe fa-sm"></i>
+                        <span>Для жителей СКО</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Tabs Navigation -->
+    <div class="max-w-screen-xl mx-auto px-6 pt-6">
+        <div class="flex flex-wrap gap-1 border-b border-zinc-200">
+            <button onclick="showTab(1)" id="tab-btn-1"
+                    class="tab-button active flex items-center gap-x-2 px-5 py-3 text-sm font-medium border-b-2 border-emerald-600 text-emerald-700">
+                <i class="fa-solid fa-chart-line w-4"></i>
+                <span>Статистика разложения</span>
+            </button>
+            <button onclick="showTab(2)" id="tab-btn-2"
+                    class="tab-button flex items-center gap-x-2 px-5 py-3 text-sm font-medium text-zinc-600 hover:text-zinc-800">
+                <i class="fa-solid fa-calculator w-4"></i>
+                <span>Калькулятор следа</span>
+            </button>
+            <button onclick="showTab(3)" id="tab-btn-3"
+                    class="tab-button flex items-center gap-x-2 px-5 py-3 text-sm font-medium text-zinc-600 hover:text-zinc-800">
+                <i class="fa-solid fa-exclamation-triangle w-4"></i>
+                <span>Последствия в СКО</span>
+            </button>
+            <button onclick="showTab(4)" id="tab-btn-4"
+                    class="tab-button flex items-center gap-x-2 px-5 py-3 text-sm font-medium text-zinc-600 hover:text-zinc-800">
+                <i class="fa-solid fa-hand-holding-heart w-4"></i>
+                <span>Что делать + Зелёный счёт</span>
+            </button>
+        </div>
+    </div>
+
+    <main class="max-w-screen-xl mx-auto px-6 py-8">
+        
+        <!-- TAB 1: Статистика разложения -->
+        <div id="tab-1" class="tab-content">
+            <div class="max-w-3xl mb-8">
+                <h2 class="section-title">Сколько живут разные виды потребительского пластика?</h2>
+                <p class="mt-3 text-zinc-600">Пластик практически не разлагается биологически. Он лишь распадается на всё более мелкие частицы — микропластик, который остаётся в почве, воде и организмах сотни лет.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Card 1 -->
+                <div class="eco-card bg-white rounded-3xl p-5 border border-zinc-100 minimal-shadow">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <div class="flex items-center gap-x-2">
+                                <i class="fa-solid fa-wine-bottle text-emerald-600 text-xl"></i>
+                                <span class="font-semibold">ПЭТ-бутылки</span>
+                            </div>
+                            <div class="mt-4">
+                                <span class="text-5xl font-semibold tracking-tighter">450</span>
+                                <span class="text-xl text-zinc-500">лет</span>
+                            </div>
+                            <p class="text-xs text-zinc-500 mt-1">Пластиковые бутылки из-под воды, соков, газировки</p>
+                        </div>
+                    </div>
+                    <div class="mt-5">
+                        <div class="h-2 bg-emerald-100 rounded-full overflow-hidden">
+                            <div class="plastic-bar h-2 bg-emerald-600 rounded-full" style="width: 90%"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] text-zinc-400 mt-1">
+                            <div>0</div>
+                            <div>500 лет</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="eco-card bg-white rounded-3xl p-5 border border-zinc-100 minimal-shadow">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <div class="flex items-center gap-x-2">
+                                <i class="fa-solid fa-shopping-bag text-emerald-600 text-xl"></i>
+                                <span class="font-semibold">Пластиковые пакеты</span>
+                            </div>
+                            <div class="mt-4">
+                                <span class="text-5xl font-semibold tracking-tighter">500</span>
+                                <span class="text-xl text-zinc-500">лет</span>
+                            </div>
+                            <p class="text-xs text-zinc-500 mt-1">Одноразовые пакеты из супермаркетов и магазинов</p>
+                        </div>
+                    </div>
+                    <div class="mt-5">
+                        <div class="h-2 bg-emerald-100 rounded-full overflow-hidden">
+                            <div class="plastic-bar h-2 bg-emerald-600 rounded-full" style="width: 100%"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] text-zinc-400 mt-1">
+                            <div>0</div>
+                            <div>500 лет</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="eco-card bg-white rounded-3xl p-5 border border-zinc-100 minimal-shadow">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <div class="flex items-center gap-x-2">
+                                <i class="fa-solid fa-straw text-emerald-600 text-xl"></i>
+                                <span class="font-semibold">Пластиковые трубочки</span>
+                            </div>
+                            <div class="mt-4">
+                                <span class="text-5xl font-semibold tracking-tighter">200</span>
+                                <span class="text-xl text-zinc-500">лет</span>
+                            </div>
+                            <p class="text-xs text-zinc-500 mt-1">Трубочки из кафе, фастфуда и доставки еды</p>
+                        </div>
+                    </div>
+                    <div class="mt-5">
+                        <div class="h-2 bg-emerald-100 rounded-full overflow-hidden">
+                            <div class="plastic-bar h-2 bg-emerald-600 rounded-full" style="width: 40%"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] text-zinc-400 mt-1">
+                            <div>0</div>
+                            <div>500 лет</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="eco-card bg-white rounded-3xl p-5 border border-zinc-100 minimal-shadow">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <div class="flex items-center gap-x-2">
+                                <i class="fa-solid fa-box text-emerald-600 text-xl"></i>
+                                <span class="font-semibold">Пенопластовые контейнеры</span>
+                            </div>
+                            <div class="mt-4">
+                                <span class="text-5xl font-semibold tracking-tighter">500</span>
+                                <span class="text-xl text-zinc-500">лет</span>
+                            </div>
+                            <p class="text-xs text-zinc-500 mt-1">Одноразовые ланч-боксы и упаковка из пенопласта</p>
+                        </div>
+                    </div>
+                    <div class="mt-5">
+                        <div class="h-2 bg-emerald-100 rounded-full overflow-hidden">
+                            <div class="plastic-bar h-2 bg-emerald-600 rounded-full" style="width: 100%"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] text-zinc-400 mt-1">
+                            <div>0</div>
+                            <div>500 лет</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="eco-card bg-white rounded-3xl p-5 border border-zinc-100 minimal-shadow">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <div class="flex items-center gap-x-2">
+                                <i class="fa-solid fa-utensils text-emerald-600 text-xl"></i>
+                                <span class="font-semibold">Одноразовая пластиковая посуда</span>
+                            </div>
+                            <div class="mt-4">
+                                <span class="text-5xl font-semibold tracking-tighter">100</span>
+                                <span class="text-xl text-zinc-500">лет</span>
+                            </div>
+                            <p class="text-xs text-zinc-500 mt-1">Вилки, ложки, тарелки, стаканчики</p>
+                        </div>
+                    </div>
+                    <div class="mt-5">
+                        <div class="h-2 bg-emerald-100 rounded-full overflow-hidden">
+                            <div class="plastic-bar h-2 bg-emerald-600 rounded-full" style="width: 20%"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] text-zinc-400 mt-1">
+                            <div>0</div>
+                            <div>500 лет</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="eco-card bg-white rounded-3xl p-5 border border-zinc-100 minimal-shadow">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <div class="flex items-center gap-x-2">
+                                <i class="fa-solid fa-film text-emerald-600 text-xl"></i>
+                                <span class="font-semibold">Упаковочная плёнка и пакеты</span>
+                            </div>
+                            <div class="mt-4">
+                                <span class="text-5xl font-semibold tracking-tighter">300</span>
+                                <span class="text-xl text-zinc-500">лет</span>
+                            </div>
+                            <p class="text-xs text-zinc-500 mt-1">Плёнка от продуктов, пакеты для заморозки</p>
+                        </div>
+                    </div>
+                    <div class="mt-5">
+                        <div class="h-2 bg-emerald-100 rounded-full overflow-hidden">
+                            <div class="plastic-bar h-2 bg-emerald-600 rounded-full" style="width: 60%"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] text-zinc-400 mt-1">
+                            <div>0</div>
+                            <div>500 лет</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 p-4 bg-amber-50 border border-amber-100 rounded-2xl text-sm text-amber-700 flex gap-x-3">
+                <i class="fa-solid fa-info-circle mt-0.5"></i>
+                <div>
+                    <strong>Важно:</strong> Даже после «разложения» пластик превращается в микропластик, который остаётся в природе навсегда и попадает в организмы животных и человека.
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: Калькулятор пластикового следа -->
+        <div id="tab-2" class="tab-content hidden">
+            <div class="max-w-3xl mb-8">
+                <h2 class="section-title">Калькулятор твоего пластикового следа</h2>
+                <p class="mt-3 text-zinc-600">Передвигай ползунки и узнай, сколько пластика ты «оставляешь» в природе каждый год. Цифры рассчитаны специально с учётом реального потребления в Казахстане.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+                <!-- Sliders -->
+                <div class="lg:col-span-3 space-y-6 bg-white p-7 rounded-3xl border border-zinc-100 minimal-shadow">
+                    
+                    <!-- Slider 1 -->
+                    <div>
+                        <div class="flex justify-between items-baseline mb-2">
+                            <div class="flex items-center gap-x-2">
+                                <i class="fa-solid fa-wine-bottle text-emerald-600"></i>
+                                <span class="font-medium">Пластиковые бутылки</span>
+                            </div>
+                            <div class="text-right">
+                                <span id="val-bottles" class="font-semibold text-xl tabular-nums">4</span>
+                                <span class="text-xs text-zinc-500">шт/нед</span>
+                            </div>
+                        </div>
+                        <input type="range" id="slider-bottles" min="0" max="20" step="1" value="4" 
+                               class="w-full accent-emerald-600" oninput="updateCalculator()">
+                        <div class="flex justify-between text-[10px] text-zinc-400 px-0.5">
+                            <div>0</div><div>20</div>
+                        </div>
+                    </div>
+
+                    <!-- Slider 2 -->
+                    <div>
+                        <div class="flex justify-between items-baseline mb-2">
+                            <div class="flex items-center gap-x-2">
+                                <i class="fa-solid fa-shopping-bag text-emerald-600"></i>
+                                <span class="font-medium">Пластиковые пакеты</span>
+                            </div>
+                            <div class="text-right">
+                                <span id="val-bags" class="font-semibold text-xl tabular-nums">7</span>
+                                <span class="text-xs text-zinc-500">шт/нед</span>
+                            </div>
+                        </div>
+                        <input type="range" id="slider-bags" min="0" max="25" step="1" value="7" 
+                               class="w-full accent-emerald-600" oninput="updateCalculator()">
+                        <div class="flex justify-between text-[10px] text-zinc-400 px-0.5">
+                            <div>0</div><div>25</div>
+                        </div>
+                    </div>
+
+                    <!-- Slider 3 -->
+                    <div>
+                        <div class="flex justify-between items-baseline mb-2">
+                            <div class="flex items-center gap-x-2">
+                                <i class="fa-solid fa-box text-emerald-600"></i>
+                                <span class="font-medium">Пищевые контейнеры (доставка/кафе)</span>
+                            </div>
+                            <div class="text-right">
+                                <span id="val-containers" class="font-semibold text-xl tabular-nums">3</span>
+                                <span class="text-xs text-zinc-500">шт/нед</span>
+                            </div>
+                        </div>
+                        <input type="range" id="slider-containers" min="0" max="12" step="1" value="3" 
+                               class="w-full accent-emerald-600" oninput="updateCalculator()">
+                        <div class="flex justify-between text-[10px] text-zinc-400 px-0.5">
+                            <div>0</div><div>12</div>
+                        </div>
+                    </div>
+
+                    <!-- Slider 4 -->
+                    <div>
+                        <div class="flex justify-between items-baseline mb-2">
+                            <div class="flex items-center gap-x-2">
+                                <i class="fa-solid fa-straw text-emerald-600"></i>
+                                <span class="font-medium">Трубочки + одноразовая посуда</span>
+                            </div>
+                            <div class="text-right">
+                                <span id="val-straws" class="font-semibold text-xl tabular-nums">5</span>
+                                <span class="text-xs text-zinc-500">шт/нед</span>
+                            </div>
+                        </div>
+                        <input type="range" id="slider-straws" min="0" max="15" step="1" value="5" 
+                               class="w-full accent-emerald-600" oninput="updateCalculator()">
+                        <div class="flex justify-between text-[10px] text-zinc-400 px-0.5">
+                            <div>0</div><div>15</div>
+                        </div>
+                    </div>
+
+                    <!-- Slider 5 -->
+                    <div>
+                        <div class="flex justify-between items-baseline mb-2">
+                            <div class="flex items-center gap-x-2">
+                                <i class="fa-solid fa-film text-emerald-600"></i>
+                                <span class="font-medium">Другая упаковка (плёнка, пакеты от продуктов)</span>
+                            </div>
+                            <div class="text-right">
+                                <span id="val-other" class="font-semibold text-xl tabular-nums">6</span>
+                                <span class="text-xs text-zinc-500">шт/нед</span>
+                            </div>
+                        </div>
+                        <input type="range" id="slider-other" min="0" max="20" step="1" value="6" 
+                               class="w-full accent-emerald-600" oninput="updateCalculator()">
+                        <div class="flex justify-between text-[10px] text-zinc-400 px-0.5">
+                            <div>0</div><div>20</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white border border-zinc-100 rounded-3xl p-7 minimal-shadow h-full flex flex-col">
+                        <div class="text-sm font-medium text-zinc-500 mb-1">ТВОЙ РЕЗУЛЬТАТ</div>
+                        
+                        <div class="mt-auto">
+                            <div class="mb-6">
+                                <div class="text-xs text-zinc-500">Пластиковых изделий в год</div>
+                                <div class="flex items-baseline gap-x-1">
+                                    <span id="total-items" class="text-6xl font-semibold tracking-tighter tabular-nums">1248</span>
+                                    <span class="text-xl text-zinc-400">шт</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="text-xs text-zinc-500">Пластиковый долг (лет загрязнения)</div>
+                                <div class="flex items-baseline gap-x-2">
+                                    <span id="total-years" class="text-6xl font-semibold tracking-tighter text-emerald-700 tabular-nums">284000</span>
+                                </div>
+                                <div class="text-xs text-emerald-600 mt-0.5">лет загрязнения окружающей среды</div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t text-xs text-zinc-500">
+                            Это эквивалентно загрязнению, которое будет сохраняться примерно до <span class="font-medium text-emerald-700">2300 года</span>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 text-center text-xs text-zinc-400">
+                Данные рассчитаны на основе средних оценок времени разложения и типичного потребления в Северном Казахстане
+            </div>
+        </div>
+
+        <!-- TAB 3: Последствия в СКО -->
+        <div id="tab-3" class="tab-content hidden">
+            <div class="max-w-3xl mb-8">
+                <h2 class="section-title">К чему приводит безответственное потребление пластика в СКО?</h2>
+                <p class="mt-3 text-zinc-600">Северо-Казахстанская область — это степи, река Ишим, плодородные земли и чистые водоёмы. Пластик уже сейчас влияет на нашу природу и здоровье.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Card 1 -->
+                <div class="eco-card bg-white p-6 rounded-3xl border border-zinc-100">
+                    <div class="flex gap-x-3">
+                        <div class="w-9 h-9 flex-shrink-0 bg-sky-100 text-sky-600 rounded-2xl flex items-center justify-center">
+                            <i class="fa-solid fa-water"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold">Река Ишим и местные водоёмы</h4>
+                            <p class="text-sm mt-2 text-zinc-600">Пластиковый мусор попадает в Ишим и его притоки. Микропластик накапливается в иле и воде, влияет на рыбу и водные растения. В будущем это может отразиться на качестве питьевой воды в Петропавловске и районах области.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="eco-card bg-white p-6 rounded-3xl border border-zinc-100">
+                    <div class="flex gap-x-3">
+                        <div class="w-9 h-9 flex-shrink-0 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold">Почва и сельское хозяйство</h4>
+                            <p class="text-sm mt-2 text-zinc-600">Микропластик накапливается в почве, особенно в пригородных зонах и вдоль трасс. Он ухудшает структуру почвы, может снижать урожайность пшеницы и других культур. В СКО, где сельское хозяйство — основа экономики, это особенно опасно.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="eco-card bg-white p-6 rounded-3xl border border-zinc-100">
+                    <div class="flex gap-x-3">
+                        <div class="w-9 h-9 flex-shrink-0 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold">Здоровье жителей области</h4>
+                            <p class="text-sm mt-2 text-zinc-600">Микропластик уже обнаруживают в крови, лёгких и даже в грудном молоке. В СКО, где много людей работают на открытом воздухе и употребляют местную продукцию, риск накопления вредных веществ выше. Особенно уязвимы дети.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="eco-card bg-white p-6 rounded-3xl border border-zinc-100">
+                    <div class="flex gap-x-3">
+                        <div class="w-9 h-9 flex-shrink-0 bg-violet-100 text-violet-600 rounded-2xl flex items-center justify-center">
+                            <i class="fa-solid fa-child"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold">Будущее наших детей</h4>
+                            <p class="text-sm mt-2 text-zinc-600">Если ничего не менять, к 2040–2050 году количество микропластика в окружающей среде СКО может вырасти в 2–3 раза. Это значит, что наши дети и внуки будут жить в гораздо более загрязнённом мире, чем мы сейчас.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 p-5 bg-emerald-50 border border-emerald-100 rounded-3xl text-sm">
+                <strong class="text-emerald-700">Хорошая новость:</strong> В отличие от многих регионов, в СКО ещё не критическая ситуация. У нас есть время и возможность сохранить природу области, если начать действовать уже сейчас.
+            </div>
+        </div>
+
+        <!-- TAB 4: Шаги + Зелёный счёт -->
+        <div id="tab-4" class="tab-content hidden">
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+                
+                <!-- Левая колонка: Шаги -->
+                <div class="xl:col-span-7">
+                    <h2 class="section-title mb-5">Как остановить накопление пластика</h2>
+                    
+                    <div class="space-y-3">
+                        <div class="flex gap-x-4 bg-white p-4 rounded-2xl border border-zinc-100 items-start">
+                            <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0 mt-0.5 text-sm font-medium">1</div>
+                            <div class="text-sm"><strong>Начни с бутылки и сумки.</strong> Замени одноразовые пластиковые бутылки на многоразовую (стекло или нержавейка). Всегда бери с собой шоппер в магазин.</div>
+                        </div>
+                        <div class="flex gap-x-4 bg-white p-4 rounded-2xl border border-zinc-100 items-start">
+                            <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0 mt-0.5 text-sm font-medium">2</div>
+                            <div class="text-sm"><strong>Отказывайся от трубочек и одноразовой посуды.</strong> В кафе и доставке проси без трубочки. Используй свои контейнеры для еды.</div>
+                        </div>
+                        <div class="flex gap-x-4 bg-white p-4 rounded-2xl border border-zinc-100 items-start">
+                            <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0 mt-0.5 text-sm font-medium">3</div>
+                            <div class="text-sm"><strong>Сортируй и сдавай пластик.</strong> В Петропавловске есть пункты приёма пластика. Узнай ближайшие через местные экологические группы или администрацию.</div>
+                        </div>
+                        <div class="flex gap-x-4 bg-white p-4 rounded-2xl border border-zinc-100 items-start">
+                            <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0 mt-0.5 text-sm font-medium">4</div>
+                            <div class="text-sm"><strong>Выбирай продукты с минимальной упаковкой.</strong> Покупай на развес, выбирай стекло и бумагу вместо пластика, где возможно.</div>
+                        </div>
+                        <div class="flex gap-x-4 bg-white p-4 rounded-2xl border border-zinc-100 items-start">
+                            <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0 mt-0.5 text-sm font-medium">5</div>
+                            <div class="text-sm"><strong>Участвуй в уборках.</strong> Присоединяйся к субботникам на берегах Ишима, в парках и у школ. Каждый килограмм убранного пластика — это реальная польза.</div>
+                        </div>
+                        <div class="flex gap-x-4 bg-white p-4 rounded-2xl border border-zinc-100 items-start">
+                            <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0 mt-0.5 text-sm font-medium">6</div>
+                            <div class="text-sm"><strong>Говори об этом.</strong> Как учитель или родитель — расскажи детям и коллегам. Самое сильное изменение начинается с разговора.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: Зелёный счёт -->
+                <div class="xl:col-span-5">
+                    <div class="bg-white border border-emerald-200 rounded-3xl p-6 sticky top-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="font-semibold text-lg">Мой Зелёный счёт</h3>
+                                <p class="text-xs text-emerald-600">Отмечай, что ты уже делаешь</p>
+                            </div>
+                            <div class="text-right">
+                                <div id="green-score" class="text-4xl font-semibold tabular-nums text-emerald-700">0</div>
+                                <div class="text-[10px] text-emerald-600 -mt-1">из 95</div>
+                            </div>
+                        </div>
+
+                        <!-- Progress bar -->
+                        <div class="h-2.5 bg-emerald-100 rounded-full mb-5 overflow-hidden">
+                            <div id="green-progress" class="h-2.5 bg-emerald-600 rounded-full transition-all" style="width: 0%"></div>
+                        </div>
+
+                        <div id="green-level" 
+                             class="mb-5 px-3 py-1.5 bg-emerald-50 text-emerald-700 text-xs font-medium rounded-2xl inline-flex items-center gap-x-1.5">
+                            <i class="fa-solid fa-seedling"></i>
+                            <span>Начните свой путь</span>
+                        </div>
+
+                        <!-- Checklist -->
+                        <div class="space-y-2 text-sm">
+                            <label class="flex items-center gap-x-3 cursor-pointer group">
+                                <input type="checkbox" class="green-check accent-emerald-600 w-4 h-4" data-points="12" onchange="updateGreenScore()">
+                                <span class="flex-1 group-hover:text-emerald-700">Использую многоразовую бутылку каждый день</span>
+                                <span class="text-emerald-600 font-medium tabular-nums">+12</span>
+                            </label>
+                            
+                            <label class="flex items-center gap-x-3 cursor-pointer group">
+                                <input type="checkbox" class="green-check accent-emerald-600 w-4 h-4" data-points="10" onchange="updateGreenScore()">
+                                <span class="flex-1 group-hover:text-emerald-700">Беру свою сумку в магазин</span>
+                                <span class="text-emerald-600 font-medium tabular-nums">+10</span>
+                            </label>
+                            
+                            <label class="flex items-center gap-x-3 cursor-pointer group">
+                                <input type="checkbox" class="green-check accent-emerald-600 w-4 h-4" data-points="8" onchange="updateGreenScore()">
+                                <span class="flex-1 group-hover:text-emerald-700">Отказываюсь от трубочек и одноразовой посуды</span>
+                                <span class="text-emerald-600 font-medium tabular-nums">+8</span>
+                            </label>
+                            
+                            <label class="flex items-center gap-x-3 cursor-pointer group">
+                                <input type="checkbox" class="green-check accent-emerald-600 w-4 h-4" data-points="18" onchange="updateGreenScore()">
+                                <span class="flex-1 group-hover:text-emerald-700">Сортирую и сдаю пластик на переработку</span>
+                                <span class="text-emerald-600 font-medium tabular-nums">+18</span>
+                            </label>
+                            
+                            <label class="flex items-center gap-x-3 cursor-pointer group">
+                                <input type="checkbox" class="green-check accent-emerald-600 w-4 h-4" data-points="10" onchange="updateGreenScore()">
+                                <span class="flex-1 group-hover:text-emerald-700">Выбираю продукты с минимальной упаковкой</span>
+                                <span class="text-emerald-600 font-medium tabular-nums">+10</span>
+                            </label>
+                            
+                            <label class="flex items-center gap-x-3 cursor-pointer group">
+                                <input type="checkbox" class="green-check accent-emerald-600 w-4 h-4" data-points="15" onchange="updateGreenScore()">
+                                <span class="flex-1 group-hover:text-emerald-700">Участвую в субботниках и акциях</span>
+                                <span class="text-emerald-600 font-medium tabular-nums">+15</span>
+                            </label>
+                            
+                            <label class="flex items-center gap-x-3 cursor-pointer group">
+                                <input type="checkbox" class="green-check accent-emerald-600 w-4 h-4" data-points="12" onchange="updateGreenScore()">
+                                <span class="flex-1 group-hover:text-emerald-700">Рассказываю детям / коллегам о пластике</span>
+                                <span class="text-emerald-600 font-medium tabular-nums">+12</span>
+                            </label>
+                            
+                            <label class="flex items-center gap-x-3 cursor-pointer group">
+                                <input type="checkbox" class="green-check accent-emerald-600 w-4 h-4" data-points="10" onchange="updateGreenScore()">
+                                <span class="flex-1 group-hover:text-emerald-700">Использую свои контейнеры для еды</span>
+                                <span class="text-emerald-600 font-medium tabular-nums">+10</span>
+                            </label>
+                        </div>
+
+                        <button onclick="resetGreenScore()" 
+                                class="mt-6 w-full text-xs py-2 text-emerald-600 hover:text-emerald-700 font-medium flex items-center justify-center gap-x-2 hover:bg-emerald-50 rounded-2xl transition-colors">
+                            <i class="fa-solid fa-undo fa-sm"></i>
+                            <span>Сбросить всё</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="max-w-screen-xl mx-auto px-6 pb-8 text-center">
+        <div class="text-xs text-zinc-400">
+            Сделано для жителей Северо-Казахстанской области • 2026<br>
+            <span class="text-emerald-600">Можно использовать на уроках экологии, биологии и химии</span>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent', '#059669');
+        }
+
+        // Tab switching
+        let currentTab = 1;
+
+        function showTab(tabNumber) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Show selected tab
+            document.getElementById('tab-' + tabNumber).classList.remove('hidden');
+            
+            // Update button styles
+            document.querySelectorAll('[id^="tab-btn-"]').forEach(btn => {
+                btn.classList.remove('active', 'border-emerald-600', 'text-emerald-700');
+                btn.classList.add('text-zinc-600');
+            });
+            
+            const activeBtn = document.getElementById('tab-btn-' + tabNumber);
+            activeBtn.classList.add('active', 'border-emerald-600', 'text-emerald-700');
+            activeBtn.classList.remove('text-zinc-600');
+            
+            currentTab = tabNumber;
+            
+            // Initialize calculator when tab 2 is opened for the first time
+            if (tabNumber === 2 && !window.calculatorInitialized) {
+                setTimeout(() => {
+                    updateCalculator();
+                    window.calculatorInitialized = true;
+                }, 50);
+            }
+        }
+
+        // Tab 2: Plastic Footprint Calculator
+        function updateCalculator() {
+            const factors = {
+                bottles: 450,
+                bags: 400,
+                containers: 150,
+                straws: 200,
+                other: 250
+            };
+
+            // Get values
+            const bottles = parseInt(document.getElementById('slider-bottles').value) || 0;
+            const bags = parseInt(document.getElementById('slider-bags').value) || 0;
+            const containers = parseInt(document.getElementById('slider-containers').value) || 0;
+            const straws = parseInt(document.getElementById('slider-straws').value) || 0;
+            const other = parseInt(document.getElementById('slider-other').value) || 0;
+
+            // Update value displays
+            document.getElementById('val-bottles').textContent = bottles;
+            document.getElementById('val-bags').textContent = bags;
+            document.getElementById('val-containers').textContent = containers;
+            document.getElementById('val-straws').textContent = straws;
+            document.getElementById('val-other').textContent = other;
+
+            // Calculate totals
+            const totalItemsPerWeek = bottles + bags + containers + straws + other;
+            const totalItemsPerYear = totalItemsPerWeek * 52;
+
+            // Calculate plastic persistence years
+            const persistence = 
+                (bottles * 52 * factors.bottles) +
+                (bags * 52 * factors.bags) +
+                (containers * 52 * factors.containers) +
+                (straws * 52 * factors.straws) +
+                (other * 52 * factors.other);
+
+            // Update DOM
+            document.getElementById('total-items').textContent = totalItemsPerYear.toLocaleString('ru-RU');
+            document.getElementById('total-years').textContent = Math.round(persistence).toLocaleString('ru-RU');
+        }
+
+        // Tab 4: Green Score Calculator
+        function updateGreenScore() {
+            let total = 0;
+            const checkboxes = document.querySelectorAll('.green-check');
+            
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    total += parseInt(checkbox.dataset.points);
+                }
+            });
+
+            // Update score
+            document.getElementById('green-score').textContent = total;
+            
+            // Update progress bar (max 95)
+            const progressPercent = Math.min((total / 95) * 100, 100);
+            document.getElementById('green-progress').style.width = `${progressPercent}%`;
+
+            // Update level
+            const levelEl = document.getElementById('green-level');
+            let levelText = '';
+            let icon = 'fa-seedling';
+            
+            if (total >= 80) {
+                levelText = 'Зелёный страж СКО';
+                icon = 'fa-globe';
+                levelEl.className = 'mb-5 px-3 py-1.5 bg-emerald-600 text-white text-xs font-medium rounded-2xl inline-flex items-center gap-x-1.5';
+            } else if (total >= 55) {
+                levelText = 'Активный защитник природы';
+                icon = 'fa-leaf';
+                levelEl.className = 'mb-5 px-3 py-1.5 bg-emerald-100 text-emerald-700 text-xs font-medium rounded-2xl inline-flex items-center gap-x-1.5';
+            } else if (total >= 25) {
+                levelText = 'На правильном пути';
+                icon = 'fa-seedling';
+                levelEl.className = 'mb-5 px-3 py-1.5 bg-emerald-50 text-emerald-700 text-xs font-medium rounded-2xl inline-flex items-center gap-x-1.5';
+            } else {
+                levelText = 'Начните свой путь';
+                icon = 'fa-seedling';
+                levelEl.className = 'mb-5 px-3 py-1.5 bg-emerald-50 text-emerald-700 text-xs font-medium rounded-2xl inline-flex items-center gap-x-1.5';
+            }
+            
+            levelEl.innerHTML = `<i class="fa-solid ${icon}"></i><span>${levelText}</span>`;
+        }
+
+        function resetGreenScore() {
+            const checkboxes = document.querySelectorAll('.green-check');
+            checkboxes.forEach(cb => cb.checked = false);
+            updateGreenScore();
+        }
+
+        // Initialize everything
+        function initializeApp() {
+            initializeTailwind();
+            
+            // Show first tab by default
+            document.getElementById('tab-1').classList.remove('hidden');
+            document.getElementById('tab-btn-1').classList.add('active', 'border-emerald-600', 'text-emerald-700');
+            
+            // Initialize calculator with default values
+            setTimeout(() => {
+                const sliders = ['slider-bottles', 'slider-bags', 'slider-containers', 'slider-straws', 'slider-other'];
+                sliders.forEach(id => {
+                    const slider = document.getElementById(id);
+                    if (slider) {
+                        // Trigger initial calculation
+                        slider.dispatchEvent(new Event('input'));
+                    }
+                });
+                updateCalculator();
+                window.calculatorInitialized = true;
+            }, 100);
+
+            // Initialize green score
+            setTimeout(() => {
+                updateGreenScore();
+            }, 150);
+
+            // Keyboard accessibility for tabs
+            document.addEventListener('keydown', function(e) {
+                if (e.key === '/' && document.activeElement.tagName === 'BODY') {
+                    e.preventDefault();
+                    const nextTab = currentTab === 4 ? 1 : currentTab + 1;
+                    showTab(nextTab);
+                }
+            });
+
+            // Bonus: subtle animation for plastic bars on tab 1
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const bars = entry.target.querySelectorAll('.plastic-bar');
+                        bars.forEach(bar => {
+                            const width = bar.style.width;
+                            bar.style.width = '0%';
+                            setTimeout(() => {
+                                bar.style.width = width;
+                            }, 80);
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            const tab1 = document.getElementById('tab-1');
+            if (tab1) observer.observe(tab1);
+
+            // Make sure calculator updates live
+            console.log('%c[Пластиковый След СКО] Минималистичная страница успешно загружена', 'color:#059669');
+        }
+
+        // Boot application
+        window.onload = initializeApp;
+    </script>
+</body>
+</html>
